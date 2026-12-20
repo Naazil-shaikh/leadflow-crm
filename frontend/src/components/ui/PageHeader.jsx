@@ -2,7 +2,7 @@ export default function PageHeader({ title, description, actions }) {
   return (
     <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="text-[22px] font-medium tracking-tight text-ink">
+        <h1 className="text-3xl font-semibold tracking-tight text-ink">
           {title}
         </h1>
         {description ? (

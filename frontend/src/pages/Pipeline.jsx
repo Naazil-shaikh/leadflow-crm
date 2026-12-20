@@ -98,7 +98,7 @@ export default function Pipeline() {
               moveLead(customer, status);
               setDraggingId(null);
             }}
-            className="w-[260px] shrink-0 border border-line bg-white"
+            className="w-[260px] shrink-0 rounded-xl border border-line bg-sage/30"
           >
             <header className="flex items-center justify-between border-b border-line px-3 py-2">
               <h2 className="text-sm font-medium">{titleCase(status)}</h2>
@@ -119,7 +119,7 @@ export default function Pipeline() {
                     );
                   }}
                   onDragEnd={() => setDraggingId(null)}
-                  className={`border border-line bg-offwhite p-3 ${draggingId === customer._id ? "opacity-50" : ""}`}
+                  className={`rounded-lg border border-line bg-white p-4 shadow-sm cursor-grab ${draggingId === customer._id ? "opacity-50" : ""}`}
                 >
                   <Link
                     to={`/customers/${customer._id}`}

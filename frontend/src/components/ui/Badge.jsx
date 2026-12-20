@@ -17,7 +17,7 @@ const tones = {
 export default function Badge({ children, tone = "new" }) {
   return (
     <span
-      className={`inline-flex items-center px-2 py-0.5 text-[11px] font-medium tracking-wide uppercase ${tones[tone] || tones.new}`}
+      className={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold capitalize ${tones[tone] || tones.new}`}
     >
       {children}
     </span>

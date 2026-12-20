@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { Users, Inbox, CalendarClock, TrendingUp, MessageSquare, Mail, CheckCircle2, MessagesSquare } from "lucide-react";
 import {
   Bar,
   BarChart,
@@ -102,15 +103,19 @@ export default function Dashboard() {
         description="Live pipeline, conversation and follow-up analytics."
       />
 
-      <div className="grid grid-cols-2 gap-px border border-line bg-line md:grid-cols-4">
-        {stats.map((stat) => (
-          <div key={stat.label} className="bg-white p-4">
-            <p className="text-xs uppercase tracking-wide text-muted">
-              {stat.label}
-            </p>
-            <p className="mt-2 text-2xl font-medium tracking-tight">{stat.value}</p>
-          </div>
-        ))}
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        {stats.map((stat, index) => {
+          const Icon = [Users, MessagesSquare, Inbox, CheckCircle2, Mail, CalendarClock, TrendingUp, MessageSquare][index];
+          return (
+            <div key={stat.label} className="lf-card flex min-w-0 flex-col gap-3 p-5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-sm font-medium text-muted">{stat.label}</p>
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sage text-emerald"><Icon size={20}/></span>
+              </div>
+              <p className="text-3xl font-semibold tracking-tight text-emerald">{stat.value}</p>
+            </div>
+          );
+        })}
       </div>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
@@ -123,7 +128,7 @@ export default function Dashboard() {
                 <XAxis dataKey="name" tick={{ fontSize: 12 }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
                 <Tooltip />
-                <Bar dataKey="count" fill="#153B34" />
+                <Bar dataKey="count" fill="#153B34" radius={[5, 5, 0, 0]} maxBarSize={40} />
               </BarChart>
             </ResponsiveContainer>
           </div>

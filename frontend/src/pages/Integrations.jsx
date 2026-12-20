@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import toast from "react-hot-toast";
+import { Globe, Instagram, MessageCircle } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
 import { simulateInstagram, simulateWhatsApp } from "../api/integrations";
 import { getErrorMessage } from "../api/client";
@@ -96,8 +97,8 @@ export default function Integrations() {
 
       <section className="border border-line bg-white p-5">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-sm font-medium">Website enquiry URL</h2>
-          <Badge>Live</Badge>
+          <span className="grid size-11 place-items-center rounded-xl bg-sage text-emerald"><Globe size={22}/></span><h2 className="text-base font-semibold">Website enquiry URL</h2>
+          <Badge>Live enquiry form</Badge>
         </div>
         <p className="mt-2 max-w-2xl text-sm text-muted">
           Visitors submit a real enquiry through this public page. LeadFlow
@@ -128,10 +129,10 @@ export default function Integrations() {
         <p className="mt-2 text-xs text-muted">Public ID: {user?.publicId}</p>
       </section>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      <h2 className="mt-8 text-lg font-semibold">Developer testing</h2><p className="mt-1 text-sm text-muted">These simulators demonstrate ingestion without connecting live social accounts.</p><div className="mt-4 grid gap-4 lg:grid-cols-2">
         <section className="border border-line bg-white p-5">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-sm font-medium">WhatsApp simulator</h2>
+            <span className="grid size-11 place-items-center rounded-xl bg-sage text-emerald"><MessageCircle size={22}/></span><h2 className="text-base font-semibold">WhatsApp simulator</h2>
             <Badge tone="simulated">Simulated</Badge>
           </div>
           <p className="mt-2 text-sm text-muted">
@@ -178,7 +179,7 @@ export default function Integrations() {
 
         <section className="border border-line bg-white p-5">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-sm font-medium">Instagram simulator</h2>
+            <span className="grid size-11 place-items-center rounded-xl bg-sage text-emerald"><Instagram size={22}/></span><h2 className="text-base font-semibold">Instagram simulator</h2>
             <Badge tone="simulated">Simulated</Badge>
           </div>
           <p className="mt-2 text-sm text-muted">

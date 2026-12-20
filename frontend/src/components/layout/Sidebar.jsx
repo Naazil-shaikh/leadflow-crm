@@ -36,13 +36,10 @@ export default function Sidebar({ open, onClose }) {
       ) : null}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-[240px] flex-col bg-emerald text-offwhite transition-transform lg:static lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed inset-y-0 left-0 z-40 flex w-[240px] flex-col bg-emerald text-offwhite transition-transform lg:sticky lg:top-0 lg:h-svh lg:shrink-0 lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
-        <div className="flex h-14 items-center justify-between border-b border-white/10 px-5">
-          <div>
-            <p className="text-[15px] font-medium tracking-tight">LeadFlow</p>
-            <p className="truncate text-[11px] text-sage">{user?.businessName}</p>
-          </div>
+        <div className="flex h-20 items-center justify-between border-b border-white/10 px-5">
+          <div className="flex min-w-0 items-center gap-3"><div className="grid size-10 shrink-0 place-items-center rounded-xl bg-sage text-emerald"><KanbanSquare size={22}/></div><div className="min-w-0"><p className="text-lg font-semibold tracking-tight">LeadFlow</p><p className="truncate text-xs text-sage">{user?.businessName}</p></div></div>
           <button
             type="button"
             className="lg:hidden"
@@ -61,9 +58,9 @@ export default function Sidebar({ open, onClose }) {
               end={link.end}
               onClick={onClose}
               className={({ isActive }) =>
-                `flex items-center gap-2.5 px-3 py-2 text-sm ${
+                `flex items-center gap-3 rounded-lg px-3 py-3 text-sm ${
                   isActive
-                    ? "bg-white/10 text-white"
+                    ? "bg-sage text-emerald font-semibold"
                     : "text-sage hover:bg-white/5 hover:text-white"
                 }`
               }

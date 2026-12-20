@@ -157,7 +157,7 @@ export default function Inbox() {
   };
 
   return (
-    <div className="flex h-[calc(100svh-3.5rem)] min-h-[560px] flex-col bg-white lg:h-svh">
+    <div className="lf-inbox flex h-[calc(100svh-3.5rem)] min-h-[560px] flex-col bg-white lg:h-svh">
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         <section
           className={`flex w-full flex-col border-b border-line lg:w-[280px] lg:border-b-0 lg:border-r ${conversationId ? "hidden lg:flex" : "flex"}`}
@@ -223,11 +223,9 @@ export default function Inbox() {
                   className={`w-full border-b border-line px-3 py-3 text-left ${item._id === conversationId ? "bg-sage/60" : "hover:bg-offwhite"}`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-sm font-medium">
-                      {customerName(item.customerId)}
-                    </span>
+                    <span className="flex min-w-0 items-center gap-2"><span className="lf-avatar">{customerName(item.customerId).slice(0, 2).toUpperCase()}</span><span className="truncate text-sm font-semibold">{customerName(item.customerId)}</span></span>
                     {item.unreadCount > 0 ? (
-                      <span className="bg-emerald px-1.5 text-[10px] text-white">
+                      <span className="rounded-full bg-emerald px-2 py-0.5 text-[11px] text-white">
                         {item.unreadCount}
                       </span>
                     ) : null}
@@ -236,7 +234,7 @@ export default function Inbox() {
                     {item.lastMessage || "No messages"}
                   </p>
                   <div className="mt-2 flex items-center gap-2">
-                    <Badge tone={item.channel}>{item.channel}</Badge>
+                    <Badge tone={item.channel}>{titleCase(item.channel)}{item.channel !== "website" ? " · Demo" : ""}</Badge>
                     <span className="text-[11px] text-muted">
                       {formatRelative(item.lastMessageAt)}
                     </span>
@@ -303,14 +301,14 @@ export default function Inbox() {
                 </div>
               </div>
 
-              <div className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-offwhite p-4">
+              <div className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-offwhite p-6">
                 {messages.length === 0 ? (
                   <p className="text-sm text-muted">No messages in this thread.</p>
                 ) : (
                   messages.map((message) => (
                     <div
                       key={message._id}
-                      className={`max-w-[85%] border px-3 py-2 text-sm ${
+                      className={`max-w-[85%] rounded-2xl border px-4 py-3 text-sm shadow-sm ${
                         message.direction === "outgoing"
                           ? "ml-auto border-emerald bg-emerald text-white"
                           : "border-line bg-white"
