@@ -260,3 +260,17 @@ technical assessment for Frigga Cloud Labs.
 ## Screenshots
 
 ### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Unified Inbox
+
+![Inbox](screenshots/inbox.png)
+
+### Lead Pipeline
+
+![Pipeline](screenshots/pipeline.png)
+
+### Integrations
+
+![Integrations](screenshots/integrations.png)
